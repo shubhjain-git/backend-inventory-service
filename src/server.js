@@ -1,7 +1,8 @@
-require('dotenv').config();
-const express = require('express');
-const connectDB = require('./config/db');
-const routes = require('./routes/inventory.routes');
+import dotenv from 'dotenv';
+dotenv.config();
+import express from 'express';
+import connectDB from './config/db.js';
+import routes from './routes/inventory.routes.js';
 
 const app = express();
 app.use(express.json());

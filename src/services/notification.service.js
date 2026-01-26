@@ -1,6 +1,6 @@
-const axios = require('axios');
+import axios from 'axios';
 
-exports.lowStock = async (productName, stock) => {
+export const lowStock = async (productName, stock) => {
   try {
     await axios.post(`${process.env.EMAIL_SERVICE_URL}/low-stock`, {
       to: process.env.ADMIN_EMAIL,

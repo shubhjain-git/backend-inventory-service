@@ -1,22 +1,22 @@
-const Inventory = require('../models/inventory.model');
+import Inventory from '../models/inventory.model.js';
 
-exports.create = (data) => Inventory.create(data);
+export const create = (data) => Inventory.create(data);
 
-exports.findByProductId = (productId) =>
+export const findByProductId = (productId) =>
   Inventory.findOne({ productId });
 
-exports.decrease = async (productId, qty) => {
+export const decrease = async (productId, qty) => {
   const item = await Inventory.findOne({ productId });
   if (!item || item.stock < qty) throw Error('Stock error');
   item.stock -= qty;
   return item.save();
 };
 
-exports.increase = async (productId, qty) => {
+export const increase = async (productId, qty) => {
   const item = await Inventory.findOne({ productId });
   item.stock += qty;
   return item.save();
 };
 
-exports.findLowStock = (limit) =>
+export const findLowStock = (limit) =>
   Inventory.find({ stock: { $lt: limit } });
