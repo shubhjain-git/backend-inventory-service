@@ -1,11 +1,11 @@
-const repo = require('../repositories/inventory.repo');
-const notify = require('./notification.service');
+import * as repo from '../repositories/inventory.repo.js';
+import * as notify from './notification.service.js';
 
-exports.create = (data) => repo.create(data);
+export const create = (data) => repo.create(data);
 
-exports.getStock = (productId) => repo.findByProductId(productId);
+export const getStock = (productId) => repo.findByProductId(productId);
 
-exports.decreaseStock = async (productId, qty) => {
+export const decreaseStock = async (productId, qty) => {
   const item = await repo.decrease(productId, qty);
 
   if (item.stock < process.env.LOW_STOCK_THRESHOLD) {
@@ -15,8 +15,8 @@ exports.decreaseStock = async (productId, qty) => {
   return item;
 };
 
-exports.increaseStock = (productId, qty) =>
+export const increaseStock = (productId, qty) =>
   repo.increase(productId, qty);
 
-exports.lowStockItems = () =>
+export const lowStockItems = () =>
   repo.findLowStock(process.env.LOW_STOCK_THRESHOLD);

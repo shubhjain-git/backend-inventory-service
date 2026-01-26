@@ -1,5 +1,7 @@
-const mongoose = require('mongoose');
-const Inventory = require('./models/inventory.model');
+import mongoose from 'mongoose';
+import Inventory from './models/inventory.model.js';
+import dotenv from 'dotenv';
+dotenv.config();
 
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/inventoryDB";
 

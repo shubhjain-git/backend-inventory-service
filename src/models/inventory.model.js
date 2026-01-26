@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const schema = new mongoose.Schema({
   productId: { type: String, unique: true },
@@ -6,4 +6,4 @@ const schema = new mongoose.Schema({
   stock: { type: Number, min: 0 }
 });
 
-module.exports = mongoose.model('Inventory', schema);
+export default mongoose.model('Inventory', schema);

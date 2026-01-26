@@ -1,22 +1,22 @@
-const service = require('../services/inventory.service');
+import * as service from '../services/inventory.service.js';
 
-exports.create = async (req, res) =>
+export const create = async (req, res) =>
   res.status(201).json(await service.create(req.body));
 
-exports.getStock = async (req, res) =>
+export const getStock = async (req, res) =>
   res.json(await service.getStock(req.params.productId));
 
-exports.decrease = async (req, res) =>
+export const decrease = async (req, res) =>
   res.json(await service.decreaseStock(
     req.params.productId,
     req.body.quantity
   ));
 
-exports.increase = async (req, res) =>
+export const increase = async (req, res) =>
   res.json(await service.increaseStock(
     req.params.productId,
     req.body.quantity
   ));
 
-exports.lowStock = async (_, res) =>
+export const lowStock = async (_, res) =>
   res.json(await service.lowStockItems());
