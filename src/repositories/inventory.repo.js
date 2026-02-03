@@ -7,8 +7,11 @@ export const findByProductId = (productId) =>
 
 export const decrease = async (productId, qty) => {
   const item = await Inventory.findOne({ productId });
-  if (!item || item.stock < qty) throw Error('Stock error');
-  item.stock -= qty;
+  if (!item) throw new Error('Product not found in inventory. Seed inventory with productId: ' + productId);
+  const requested = Number(qty) || 0;
+  if (requested <= 0) throw new Error('Invalid quantity');
+  if (item.stock < requested) throw new Error('Insufficient stock for ' + (item.productName || productId) + '. Available: ' + item.stock + ', requested: ' + requested);
+  item.stock -= requested;
   return item.save();
 };
 
